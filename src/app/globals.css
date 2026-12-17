@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F9F8F6;
+  --foreground: #1F1F1F;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+
+  /* 공식 브랜드 컬러 시스템 (에르메스 앰버 오렌지 & 웜 화이트 체계) */
+  --color-brand: #EA580C;
+  --color-brand-hover: #C2410C;
+  --color-brand-dark: #9A3412;
+  --color-brand-light: #FED7AA;
+  --color-brand-surface: #FFF7ED;
+  --color-canvas: #F9F8F6;
+  --color-body-dark: #1F1F1F;
+  --color-dark-surface: #2D2B28;
+  --color-dark-surface-hover: #3F3C37;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+@layer components {
+  .ui-card {
+    @apply rounded-2xl border border-stone-200/90 bg-white shadow-xs;
+  }
+  .ui-card-soft {
+    @apply rounded-2xl border border-brand-light/70 bg-brand-surface;
+  }
+  .ui-btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .ui-btn-dark {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-body-dark px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-dark-surface active:scale-[0.99];
+  }
+  .ui-btn-outline {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-body-dark transition-colors hover:border-brand hover:text-brand-dark;
+  }
+  .ui-badge-brand {
+    @apply inline-flex items-center rounded-lg bg-brand-surface px-2.5 py-1 text-xs font-bold text-brand-dark whitespace-nowrap;
+  }
+  .ui-input {
+    @apply w-full min-h-[44px] rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-body-dark placeholder:text-stone-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F0EFEA;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5D2C9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #EA580C;
+}

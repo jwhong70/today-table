@@ -1,0 +1,16 @@
+{
+  "name": "오늘의 식탁",
+  "short_name": "오늘의 식탁",
+  "description": "유튜브 기반 우리집 맞춤 레시피 북 & 장보기 합산 장바구니",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9F8F6",
+  "theme_color": "#EA580C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
