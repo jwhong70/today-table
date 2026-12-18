@@ -133,7 +133,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
     <div className="min-h-screen bg-canvas pb-20">
       <CookHeader subtitle={`${recipe.categoryName} · ${recipe.title}`} />
 
-      <main className="mx-auto max-w-3xl px-4 pt-5 sm:px-6">
+      <main className="mx-auto max-w-3xl px-2.5 pt-4 sm:px-6 sm:pt-5">
         {/* 상단 네비게이션 */}
         <div className="mb-4 flex items-center justify-between gap-2">
           <Link
@@ -230,7 +230,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
         </section>
 
         {/* ② 재료 (인분 조절 + 체크 후 장바구니 담기) */}
-        <section className="ui-card mb-6 p-4 sm:p-5">
+        <section className="ui-card mb-5 px-3 py-4 sm:mb-6 sm:p-5">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-base sm:text-lg font-bold text-body-dark">
@@ -316,7 +316,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                   <button
                     type="button"
                     onClick={() => toggleIngredient(idx)}
-                    className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors ${
+                    className={`flex min-h-[48px] w-full items-center justify-between gap-2.5 rounded-xl px-1.5 py-2.5 text-left transition-colors sm:gap-3 sm:px-2.5 ${
                       checked ? 'bg-brand-surface/70' : 'hover:bg-stone-50'
                     }`}
                   >
@@ -370,7 +370,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
         </section>
 
         {/* ③ 레시피 (단계별 조리 가이드) */}
-        <section className="ui-card p-4 sm:p-5">
+        <section className="ui-card px-3 py-4 sm:p-5">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-base sm:text-lg font-bold text-body-dark">
               ③ 레시피 ({recipe.steps.length}단계)
@@ -423,23 +423,24 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                   <button
                     type="button"
                     onClick={() => toggleStep(idx)}
-                    className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-colors ${
+                    className={`flex w-full flex-col items-start gap-2 rounded-2xl border px-3 py-3.5 text-left transition-colors sm:p-4 ${
                       done
                         ? 'border-stone-200 bg-stone-50 text-stone-400'
                         : 'border-stone-200/90 bg-white text-body-dark hover:border-brand/50'
                     }`}
                   >
                     <span
-                      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
+                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-extrabold whitespace-nowrap ${
                         done
-                          ? 'bg-stone-300 text-white'
-                          : 'bg-brand text-white'
+                          ? 'bg-stone-200 text-stone-500'
+                          : 'bg-brand-surface text-brand-dark'
                       }`}
                     >
-                      {done ? <Check className="h-4 w-4" /> : idx + 1}
+                      {done && <Check className="h-3.5 w-3.5" />}
+                      <span>[{idx + 1}단계]</span>
                     </span>
                     <p
-                      className={`${stepTextClass} break-keep ${
+                      className={`w-full ${stepTextClass} break-keep ${
                         done ? 'line-through' : ''
                       }`}
                     >

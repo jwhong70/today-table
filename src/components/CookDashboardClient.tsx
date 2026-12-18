@@ -102,11 +102,11 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
         </section>
 
         {/* 4대 카테고리 탭 */}
-        <section className="mb-6 flex gap-2 overflow-x-auto pb-1">
+        <section className="mb-6 flex flex-wrap gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap ${
+            className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
               selectedCategory === 'all'
                 ? 'bg-brand text-white shadow-xs'
                 : 'border border-stone-200 bg-white text-stone-700 hover:border-brand hover:text-brand-dark'
@@ -122,7 +122,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap ${
+                className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
                   active
                     ? 'bg-brand text-white shadow-xs'
                     : 'border border-stone-200 bg-white text-stone-700 hover:border-brand hover:text-brand-dark'
