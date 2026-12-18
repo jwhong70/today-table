@@ -56,8 +56,8 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
   }, [recipes, selectedCategory, searchQuery, onlyFavorites, favorites]);
 
   return (
-    <div className="min-h-screen pb-16">
-      <CookHeader />
+    <div className="theme-dark-chef min-h-screen pb-16 text-stone-100">
+      <CookHeader variant="dark" />
 
       <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
         {/* 검색 & 찜 필터 */}
@@ -69,14 +69,14 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="요리명, 재료(예: 대파, 돼지고기), 채널 검색..."
-              className="ui-input pl-10 pr-10"
+              className="ui-dark-input pl-10 pr-10"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="검색어 지우기"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -88,8 +88,8 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
             onClick={() => setOnlyFavorites((prev) => !prev)}
             className={`w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold backdrop-blur-md transition-all whitespace-nowrap ${
               onlyFavorites
-                ? 'border-brand-light bg-brand-surface/90 text-brand-dark shadow-[0_4px_14px_rgba(234,88,12,0.14)]'
-                : 'border-white/90 bg-white/75 text-body-dark shadow-xs hover:border-brand/60 hover:bg-white'
+                ? 'border-orange-400/50 bg-orange-500/20 text-orange-200 shadow-[0_4px_16px_rgba(234,88,12,0.2)]'
+                : 'border-white/15 bg-white/[0.08] text-stone-200 hover:border-orange-400/50 hover:bg-white/[0.12]'
             }`}
           >
             <Heart
@@ -108,8 +108,8 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
             onClick={() => setSelectedCategory('all')}
             className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-all whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
               selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_16px_rgba(234,88,12,0.25)]'
-                : 'border border-white/90 bg-white/75 text-stone-700 shadow-xs backdrop-blur-md hover:border-brand/50 hover:bg-white hover:text-brand-dark'
+                ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_18px_rgba(234,88,12,0.35)]'
+                : 'border border-white/15 bg-white/[0.07] text-stone-200 backdrop-blur-md hover:border-orange-400/50 hover:bg-white/[0.12]'
             }`}
           >
             전체 ({categoryCounts.all})
@@ -124,8 +124,8 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 onClick={() => setSelectedCategory(cat)}
                 className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-all whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
                   active
-                    ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_16px_rgba(234,88,12,0.25)]'
-                    : 'border border-white/90 bg-white/75 text-stone-700 shadow-xs backdrop-blur-md hover:border-brand/50 hover:bg-white hover:text-brand-dark'
+                    ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_18px_rgba(234,88,12,0.35)]'
+                    : 'border border-white/15 bg-white/[0.07] text-stone-200 backdrop-blur-md hover:border-orange-400/50 hover:bg-white/[0.12]'
                 }`}
               >
                 {info.name} ({categoryCounts[cat] ?? 0})
@@ -136,20 +136,20 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
 
         {/* 현재 선택 카테고리 요약 */}
         {selectedCategory !== 'all' && (
-          <div className="ui-card-soft mb-5 px-4 py-3 text-sm text-brand-dark break-keep">
-            <span className="font-bold">{CATEGORY_INFO[selectedCategory].name}</span>
-            <span className="mx-2 text-brand-light">|</span>
+          <div className="ui-dark-card-soft mb-5 px-4 py-3 text-sm text-orange-100 break-keep">
+            <span className="font-bold text-orange-300">{CATEGORY_INFO[selectedCategory].name}</span>
+            <span className="mx-2 text-orange-400/40">|</span>
             <span>{CATEGORY_INFO[selectedCategory].description}</span>
           </div>
         )}
 
         {/* 레시피 카드 목록 */}
         {filteredRecipes.length === 0 ? (
-          <div className="ui-card flex flex-col items-center justify-center px-6 py-16 text-center">
-            <p className="text-base font-bold text-body-dark break-keep">
+          <div className="ui-dark-card flex flex-col items-center justify-center px-6 py-16 text-center">
+            <p className="text-base font-bold text-stone-100 break-keep">
               조건에 맞는 레시피가 없습니다.
             </p>
-            <p className="mt-1 text-sm text-stone-500 break-keep">
+            <p className="mt-1 text-sm text-stone-400 break-keep">
               검색어를 바꾸거나 전체 카테고리를 선택해 보세요.
             </p>
             <button
@@ -172,9 +172,9 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 <Link
                   key={recipe.id}
                   href={`/recipe/${recipe.id}`}
-                  className="ui-card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_14px_34px_rgba(234,88,12,0.14)]"
+                  className="ui-dark-card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-orange-400/45 hover:shadow-[0_16px_40px_rgba(234,88,12,0.2)]"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden bg-stone-200">
+                  <div className="relative aspect-video w-full overflow-hidden bg-stone-900">
                     <img
                       src={getYoutubeThumbnail(recipe.videoId)}
                       alt={recipe.title}
@@ -182,11 +182,11 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                      <span className="rounded-lg border border-white/25 bg-black/55 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
+                      <span className="rounded-lg border border-white/20 bg-black/60 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
                         {recipe.categoryName}
                       </span>
                       {recipe.isShort && (
-                        <span className="rounded-lg border border-white/30 bg-gradient-to-r from-[#EA580C]/90 to-[#F97316]/90 px-2 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
+                        <span className="rounded-lg border border-white/25 bg-gradient-to-r from-[#EA580C]/90 to-[#F97316]/90 px-2 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
                           쇼츠
                         </span>
                       )}
@@ -195,36 +195,36 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                       type="button"
                       onClick={(e) => toggleFavorite(e, recipe.id)}
                       aria-label={isFav ? '찜 해제' : '찜하기'}
-                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/80 text-stone-600 shadow-xs backdrop-blur-md transition-colors hover:bg-white"
+                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/55 text-white shadow-xs backdrop-blur-md transition-colors hover:bg-black/75"
                     >
                       <Heart
                         className={`h-4 w-4 ${
-                          isFav ? 'fill-brand text-brand' : 'text-stone-500'
+                          isFav ? 'fill-brand text-brand' : 'text-stone-200'
                         }`}
                       />
                     </button>
-                    <div className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white">
+                    <div className="absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm">
                       <Play className="h-3.5 w-3.5 fill-white" />
                     </div>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
-                      <h2 className="text-base sm:text-lg font-bold text-body-dark group-hover:text-brand-dark break-keep">
+                      <h2 className="text-base sm:text-lg font-bold text-stone-100 group-hover:text-orange-300 break-keep">
                         {recipe.title}
                       </h2>
-                      <p className="mt-1 text-xs text-stone-500 truncate">
+                      <p className="mt-1 text-xs text-stone-400 truncate">
                         {recipe.channel || 'YouTube'}
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs font-semibold text-stone-600">
+                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-stone-300">
                       <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                        <Users className="h-3.5 w-3.5 text-brand" />
+                        <Users className="h-3.5 w-3.5 text-orange-400" />
                         {recipe.baseServings}인분 기준
                       </span>
                       <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                        <ListChecks className="h-3.5 w-3.5 text-brand" />
+                        <ListChecks className="h-3.5 w-3.5 text-orange-400" />
                         재료 {recipe.ingredients.length}개 · {recipe.steps.length}단계
                       </span>
                     </div>

@@ -75,8 +75,8 @@ export default function CartClient() {
   const purchasedCount = aggregated.filter((x) => x.purchased).length;
 
   return (
-    <div className="min-h-screen pb-20">
-      <CookHeader subtitle="장보기 합산 리스트" />
+    <div className="theme-light-cart min-h-screen pb-20 text-body-dark">
+      <CookHeader variant="light" subtitle="장보기 합산 리스트" />
 
       <main className="mx-auto max-w-3xl px-4 pt-5 sm:px-6">
         <div className="mb-4 flex items-center justify-between gap-2">

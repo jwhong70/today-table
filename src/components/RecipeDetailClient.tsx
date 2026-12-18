@@ -130,15 +130,15 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
         : 'text-sm leading-relaxed';
 
   return (
-    <div className="min-h-screen pb-20">
-      <CookHeader subtitle={`${recipe.categoryName} · ${recipe.title}`} />
+    <div className="theme-dark-chef min-h-screen pb-20 text-stone-100">
+      <CookHeader variant="dark" subtitle={`${recipe.categoryName} · ${recipe.title}`} />
 
       <main className="mx-auto max-w-3xl px-2.5 pt-4 sm:px-6 sm:pt-5">
         {/* 상단 네비게이션 */}
         <div className="mb-4 flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-stone-600 hover:text-brand-dark whitespace-nowrap"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-stone-300 hover:text-orange-300 whitespace-nowrap"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>전체 레시피</span>
@@ -147,11 +147,11 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
           <button
             type="button"
             onClick={toggleFavorite}
-            className="ui-glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-sm font-bold text-body-dark transition-all hover:border-brand/60 hover:bg-white whitespace-nowrap"
+            className="ui-dark-glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-sm font-bold whitespace-nowrap"
           >
             <Heart
               className={`h-4 w-4 ${
-                isFavorite ? 'fill-brand text-brand' : 'text-stone-400'
+                isFavorite ? 'fill-brand text-brand' : 'text-stone-300'
               }`}
             />
             <span>{isFavorite ? '찜 완료' : '찜하기'}</span>
@@ -162,25 +162,25 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
         <section className="mb-6">
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <span className="ui-badge-brand">{recipe.categoryName}</span>
-            <span className="text-xs font-semibold text-stone-500">
+            <span className="text-xs font-semibold text-stone-400">
               {recipe.channel || 'YouTube'}
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-body-dark break-keep">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white break-keep">
             {recipe.title}
           </h1>
         </section>
 
         {/* ① 영상 바로가기 */}
-        <section className="ui-card mb-6 overflow-hidden p-4 sm:p-5">
+        <section className="ui-dark-card mb-6 overflow-hidden px-3 py-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="text-base sm:text-lg font-bold text-body-dark">
+            <h2 className="text-base sm:text-lg font-bold text-stone-100">
               ① 영상 바로가기
             </h2>
             <button
               type="button"
               onClick={() => setShowEmbed((prev) => !prev)}
-              className="text-xs font-bold text-brand-dark underline underline-offset-4 hover:text-brand whitespace-nowrap"
+              className="text-xs font-bold text-orange-300 underline underline-offset-4 hover:text-orange-200 whitespace-nowrap"
             >
               {showEmbed ? '썸네일로 보기' : '화면에서 바로 재생'}
             </button>
@@ -230,20 +230,20 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
         </section>
 
         {/* ② 재료 (인분 조절 + 체크 후 장바구니 담기) */}
-        <section className="ui-card mb-5 px-3 py-4 sm:mb-6 sm:p-5">
+        <section className="ui-dark-card mb-5 px-3 py-4 sm:mb-6 sm:p-5">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-body-dark">
+              <h2 className="text-base sm:text-lg font-bold text-stone-100">
                 ② 재료
               </h2>
-              <p className="mt-0.5 text-xs text-stone-500 break-keep">
+              <p className="mt-0.5 text-xs text-stone-400 break-keep">
                 없는 재료만 체크해서 장바구니에 담으면 같은 재료가 자동 합산됩니다.
               </p>
             </div>
 
             {/* 인분 조절기 */}
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-brand-light bg-brand-surface px-3 py-2 sm:justify-start">
-              <span className="text-xs font-bold text-brand-dark whitespace-nowrap">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-orange-400/30 bg-orange-500/15 px-3 py-2 backdrop-blur-md sm:justify-start">
+              <span className="text-xs font-bold text-orange-200 whitespace-nowrap">
                 인분 기준
               </span>
               <div className="flex items-center gap-2">
@@ -251,18 +251,18 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                   type="button"
                   onClick={() => setServings((s) => Math.max(1, s - 1))}
                   aria-label="인분 줄이기"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-brand-dark shadow-xs hover:bg-brand hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white hover:bg-brand"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="min-w-[48px] text-center text-sm font-extrabold text-brand-dark whitespace-nowrap">
+                <span className="min-w-[48px] text-center text-sm font-extrabold text-orange-200 whitespace-nowrap">
                   {servings}인분
                 </span>
                 <button
                   type="button"
                   onClick={() => setServings((s) => Math.min(12, s + 1))}
                   aria-label="인분 늘리기"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-brand-dark shadow-xs hover:bg-brand hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white hover:bg-brand"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -271,37 +271,37 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
           </div>
 
           {servings !== recipe.baseServings && (
-            <div className="mb-3 rounded-xl bg-stone-100 px-3.5 py-2 text-xs font-semibold text-stone-600 break-keep">
+            <div className="mb-3 rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2 text-xs font-semibold text-stone-300 break-keep">
               원본 {recipe.baseServings}인분 기준에서{' '}
-              <span className="font-bold text-brand-dark">{servings}인분</span>{' '}
+              <span className="font-bold text-orange-300">{servings}인분</span>{' '}
               비율로 자동 환산되었습니다.
             </div>
           )}
 
           {/* 전체 선택/해제 */}
           <div className="mb-3 flex items-center justify-between text-xs">
-            <span className="font-semibold text-stone-500">
+            <span className="font-semibold text-stone-400">
               총 {recipe.ingredients.length}개 재료 · {selectedIngredients.length}개 선택됨
             </span>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={selectAllIngredients}
-                className="font-bold text-brand-dark hover:underline whitespace-nowrap"
+                className="font-bold text-orange-300 hover:underline whitespace-nowrap"
               >
                 전체 선택
               </button>
               <button
                 type="button"
                 onClick={clearSelectedIngredients}
-                className="font-semibold text-stone-500 hover:underline whitespace-nowrap"
+                className="font-semibold text-stone-400 hover:underline whitespace-nowrap"
               >
                 선택 해제
               </button>
             </div>
           </div>
 
-          <ul className="divide-y divide-stone-100">
+          <ul className="divide-y divide-white/10">
             {recipe.ingredients.map((ing, idx) => {
               const checked = Boolean(selectedIdx[idx]);
               const scaledAmt = scaleAmount(
@@ -317,7 +317,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                     type="button"
                     onClick={() => toggleIngredient(idx)}
                     className={`flex min-h-[48px] w-full items-center justify-between gap-2.5 rounded-xl px-1.5 py-2.5 text-left transition-colors sm:gap-3 sm:px-2.5 ${
-                      checked ? 'bg-brand-surface/70' : 'hover:bg-stone-50'
+                      checked ? 'bg-orange-500/15' : 'hover:bg-white/[0.06]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -325,24 +325,24 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                           checked
                             ? 'border-brand bg-brand text-white'
-                            : 'border-stone-300 bg-white'
+                            : 'border-white/30 bg-white/5'
                         }`}
                       >
                         {checked && <Check className="h-3.5 w-3.5" />}
                       </span>
                       <div className="flex flex-col">
-                        <span className="text-sm sm:text-base font-bold text-body-dark break-keep">
+                        <span className="text-sm sm:text-base font-bold text-stone-100 break-keep">
                           {ing.name}
                         </span>
                         {ing.note && (
-                          <span className="text-xs text-stone-500 break-keep">
+                          <span className="text-xs text-stone-400 break-keep">
                             {ing.note}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <span className="shrink-0 rounded-lg bg-stone-100 px-2.5 py-1 text-sm font-bold text-brand-dark whitespace-nowrap">
+                    <span className="shrink-0 rounded-lg border border-orange-400/25 bg-orange-500/15 px-2.5 py-1 text-sm font-bold text-orange-200 whitespace-nowrap">
                       {qtyLabel}
                     </span>
                   </button>
@@ -363,21 +363,21 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                 선택한 {selectedIngredients.length}개 재료 장바구니 담기
               </span>
             </button>
-            <Link href="/cart" className="ui-btn-outline w-full sm:w-auto">
+            <Link href="/cart" className="ui-dark-btn-outline w-full sm:w-auto">
               <span>장바구니 보기</span>
             </Link>
           </div>
         </section>
 
         {/* ③ 레시피 (단계별 조리 가이드) */}
-        <section className="ui-card px-3 py-4 sm:p-5">
+        <section className="ui-dark-card px-3 py-4 sm:p-5">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-base sm:text-lg font-bold text-body-dark">
+            <h2 className="text-base sm:text-lg font-bold text-stone-100">
               ③ 레시피 ({recipe.steps.length}단계)
             </h2>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
+              <div className="inline-flex rounded-xl border border-white/15 bg-white/[0.06] p-1">
                 {(
                   [
                     ['sm', '작게'],
@@ -391,8 +391,8 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                     onClick={() => setFontSize(sizeKey)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold whitespace-nowrap ${
                       fontSize === sizeKey
-                        ? 'bg-white text-brand-dark shadow-xs'
-                        : 'text-stone-500'
+                        ? 'bg-white/20 text-orange-200 shadow-xs'
+                        : 'text-stone-400'
                     }`}
                   >
                     {label}
@@ -405,8 +405,8 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                 onClick={toggleWakeLock}
                 className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold whitespace-nowrap ${
                   wakeLockActive
-                    ? 'border-brand bg-brand-surface text-brand-dark'
-                    : 'border-stone-200 bg-white text-stone-600'
+                    ? 'border-orange-400/50 bg-orange-500/20 text-orange-200'
+                    : 'border-white/15 bg-white/[0.06] text-stone-300'
                 }`}
               >
                 <Sun className="h-3.5 w-3.5" />
@@ -425,15 +425,15 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                     onClick={() => toggleStep(idx)}
                     className={`flex w-full flex-col items-start gap-2 rounded-2xl border px-3 py-3.5 text-left transition-all sm:p-4 ${
                       done
-                        ? 'border-stone-200/80 bg-stone-50/70 text-stone-400 backdrop-blur-xs'
-                        : 'border-white/90 bg-white/85 text-body-dark shadow-xs backdrop-blur-sm hover:border-brand/50 hover:bg-white'
+                        ? 'border-white/10 bg-white/[0.03] text-stone-500'
+                        : 'border-white/12 bg-white/[0.07] text-stone-100 backdrop-blur-md hover:border-orange-400/45 hover:bg-white/[0.11]'
                     }`}
                   >
                     <span
                       className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-extrabold whitespace-nowrap ${
                         done
-                          ? 'bg-stone-200 text-stone-500'
-                          : 'bg-brand-surface text-brand-dark'
+                          ? 'bg-white/10 text-stone-400'
+                          : 'border border-orange-400/30 bg-orange-500/20 text-orange-200'
                       }`}
                     >
                       {done && <Check className="h-3.5 w-3.5" />}

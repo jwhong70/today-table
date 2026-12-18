@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F9F8F6;
-  --foreground: #1F1F1F;
+  --background: #12100E;
+  --foreground: #F5F5F4;
 }
 
 @theme {
@@ -25,41 +25,70 @@
 html,
 body {
   background-color: var(--background);
-  background-image:
-    radial-gradient(at 10% 0%, rgba(254, 215, 170, 0.42) 0px, transparent 48%),
-    radial-gradient(at 90% 8%, rgba(253, 186, 116, 0.28) 0px, transparent 42%),
-    radial-gradient(at 50% 95%, rgba(255, 237, 213, 0.5) 0px, transparent 55%);
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
 
+/* 홈 & 레시피 상세: 미드나잇 셰프 다크 글라스 배경 */
+.theme-dark-chef {
+  background-color: #12100E;
+  background-image:
+    radial-gradient(at 12% 0%, rgba(234, 88, 12, 0.22) 0px, transparent 48%),
+    radial-gradient(at 88% 10%, rgba(249, 115, 22, 0.16) 0px, transparent 44%),
+    radial-gradient(at 50% 95%, rgba(154, 52, 18, 0.18) 0px, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* 장바구니: 마트 장보기용 에디토리얼 라이트 글라스 배경 */
+.theme-light-cart {
+  background-color: #F9F8F6;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(254, 215, 170, 0.45) 0px, transparent 48%),
+    radial-gradient(at 90% 8%, rgba(253, 186, 116, 0.28) 0px, transparent 42%),
+    radial-gradient(at 50% 95%, rgba(255, 237, 213, 0.5) 0px, transparent 55%);
+  background-attachment: fixed;
+}
+
 @layer components {
+  /* 라이트 글라스 (장바구니 전용) */
   .ui-card {
     @apply rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md shadow-[0_8px_30px_rgba(234,88,12,0.06)];
   }
   .ui-card-soft {
     @apply rounded-2xl border border-brand-light/70 bg-brand-surface/80 backdrop-blur-md shadow-[0_6px_24px_rgba(234,88,12,0.08)];
   }
-  .ui-glass-pill {
-    @apply rounded-xl border border-white/85 bg-white/75 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.04)];
-  }
-  .ui-btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-4 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(234,88,12,0.28)] transition-all hover:from-[#C2410C] hover:to-[#EA580C] hover:shadow-[0_8px_22px_rgba(234,88,12,0.36)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .ui-btn-dark {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-body-dark/95 px-4 py-2.5 text-sm font-bold text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-dark-surface active:scale-[0.99];
-  }
   .ui-btn-outline {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/90 bg-white/80 px-4 py-2.5 text-sm font-semibold text-body-dark shadow-xs backdrop-blur-md transition-all hover:border-brand/60 hover:bg-white hover:text-brand-dark;
   }
-  .ui-badge-brand {
-    @apply inline-flex items-center rounded-lg border border-brand-light/70 bg-brand-surface/90 px-2.5 py-1 text-xs font-bold text-brand-dark whitespace-nowrap;
+
+  /* 다크 글라스 (홈 & 레시피 상세 전용) */
+  .ui-dark-card {
+    @apply rounded-2xl border border-white/12 bg-white/[0.06] backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.45)];
   }
-  .ui-input {
-    @apply w-full min-h-[44px] rounded-xl border border-white/90 bg-white/80 px-3.5 py-2.5 text-sm text-body-dark shadow-xs backdrop-blur-md placeholder:text-stone-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20;
+  .ui-dark-card-soft {
+    @apply rounded-2xl border border-orange-500/25 bg-orange-500/10 backdrop-blur-xl shadow-[0_8px_24px_rgba(234,88,12,0.12)];
+  }
+  .ui-dark-glass-pill {
+    @apply rounded-xl border border-white/15 bg-white/[0.08] text-stone-100 backdrop-blur-md transition-all hover:border-orange-400/50 hover:bg-white/[0.13];
+  }
+  .ui-dark-input {
+    @apply w-full min-h-[44px] rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 text-sm text-stone-100 backdrop-blur-md placeholder:text-stone-400 focus:border-brand focus:bg-white/[0.11] focus:outline-none focus:ring-2 focus:ring-brand/25;
+  }
+  .ui-dark-btn-outline {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-stone-100 backdrop-blur-md transition-all hover:border-orange-400/60 hover:bg-white/[0.14];
+  }
+
+  /* 공통 브랜드 액션 */
+  .ui-btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-4 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(234,88,12,0.32)] transition-all hover:from-[#C2410C] hover:to-[#EA580C] hover:shadow-[0_8px_24px_rgba(234,88,12,0.42)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .ui-btn-dark {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white/20 active:scale-[0.99];
+  }
+  .ui-badge-brand {
+    @apply inline-flex items-center rounded-lg border border-orange-400/30 bg-orange-500/20 px-2.5 py-1 text-xs font-bold text-orange-200 whitespace-nowrap;
   }
 }
 
@@ -68,10 +97,10 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F0EFEA;
+  background: rgba(255, 255, 255, 0.04);
 }
 ::-webkit-scrollbar-thumb {
-  background: #D5D2C9;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
