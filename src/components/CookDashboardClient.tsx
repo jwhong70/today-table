@@ -56,7 +56,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
   }, [recipes, selectedCategory, searchQuery, onlyFavorites, favorites]);
 
   return (
-    <div className="min-h-screen bg-canvas pb-16">
+    <div className="min-h-screen pb-16">
       <CookHeader />
 
       <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6">
@@ -86,10 +86,10 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
           <button
             type="button"
             onClick={() => setOnlyFavorites((prev) => !prev)}
-            className={`w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors whitespace-nowrap ${
+            className={`w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold backdrop-blur-md transition-all whitespace-nowrap ${
               onlyFavorites
-                ? 'border-brand bg-brand-surface text-brand-dark'
-                : 'border-stone-300 bg-white text-body-dark hover:border-brand'
+                ? 'border-brand-light bg-brand-surface/90 text-brand-dark shadow-[0_4px_14px_rgba(234,88,12,0.14)]'
+                : 'border-white/90 bg-white/75 text-body-dark shadow-xs hover:border-brand/60 hover:bg-white'
             }`}
           >
             <Heart
@@ -106,10 +106,10 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
+            className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-all whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
               selectedCategory === 'all'
-                ? 'bg-brand text-white shadow-xs'
-                : 'border border-stone-200 bg-white text-stone-700 hover:border-brand hover:text-brand-dark'
+                ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_16px_rgba(234,88,12,0.25)]'
+                : 'border border-white/90 bg-white/75 text-stone-700 shadow-xs backdrop-blur-md hover:border-brand/50 hover:bg-white hover:text-brand-dark'
             }`}
           >
             전체 ({categoryCounts.all})
@@ -122,10 +122,10 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
+                className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-all whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
                   active
-                    ? 'bg-brand text-white shadow-xs'
-                    : 'border border-stone-200 bg-white text-stone-700 hover:border-brand hover:text-brand-dark'
+                    ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_16px_rgba(234,88,12,0.25)]'
+                    : 'border border-white/90 bg-white/75 text-stone-700 shadow-xs backdrop-blur-md hover:border-brand/50 hover:bg-white hover:text-brand-dark'
                 }`}
               >
                 {info.name} ({categoryCounts[cat] ?? 0})
@@ -136,7 +136,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
 
         {/* 현재 선택 카테고리 요약 */}
         {selectedCategory !== 'all' && (
-          <div className="mb-5 rounded-xl border border-brand-light/70 bg-brand-surface px-4 py-3 text-sm text-brand-dark break-keep">
+          <div className="ui-card-soft mb-5 px-4 py-3 text-sm text-brand-dark break-keep">
             <span className="font-bold">{CATEGORY_INFO[selectedCategory].name}</span>
             <span className="mx-2 text-brand-light">|</span>
             <span>{CATEGORY_INFO[selectedCategory].description}</span>
@@ -172,7 +172,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 <Link
                   key={recipe.id}
                   href={`/recipe/${recipe.id}`}
-                  className="ui-card group flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-md"
+                  className="ui-card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_14px_34px_rgba(234,88,12,0.14)]"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-stone-200">
                     <img
@@ -182,11 +182,11 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                      <span className="rounded-lg bg-black/75 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-xs whitespace-nowrap">
+                      <span className="rounded-lg border border-white/25 bg-black/55 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
                         {recipe.categoryName}
                       </span>
                       {recipe.isShort && (
-                        <span className="rounded-lg bg-brand px-2 py-1 text-xs font-bold text-white whitespace-nowrap">
+                        <span className="rounded-lg border border-white/30 bg-gradient-to-r from-[#EA580C]/90 to-[#F97316]/90 px-2 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
                           쇼츠
                         </span>
                       )}
@@ -195,7 +195,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                       type="button"
                       onClick={(e) => toggleFavorite(e, recipe.id)}
                       aria-label={isFav ? '찜 해제' : '찜하기'}
-                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-600 shadow-xs transition-colors hover:bg-white"
+                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/80 text-stone-600 shadow-xs backdrop-blur-md transition-colors hover:bg-white"
                     >
                       <Heart
                         className={`h-4 w-4 ${

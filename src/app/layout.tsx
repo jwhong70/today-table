@@ -45,7 +45,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="min-h-screen bg-canvas text-body-dark antialiased selection:bg-brand/20 selection:text-brand-dark">
+      <body className="min-h-screen text-body-dark antialiased selection:bg-brand/20 selection:text-brand-dark">
         <NextTopLoader color="#EA580C" showSpinner={false} height={2} />
         <Toaster
           position="top-center"

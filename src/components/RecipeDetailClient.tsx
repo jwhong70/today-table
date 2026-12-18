@@ -130,7 +130,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
         : 'text-sm leading-relaxed';
 
   return (
-    <div className="min-h-screen bg-canvas pb-20">
+    <div className="min-h-screen pb-20">
       <CookHeader subtitle={`${recipe.categoryName} · ${recipe.title}`} />
 
       <main className="mx-auto max-w-3xl px-2.5 pt-4 sm:px-6 sm:pt-5">
@@ -147,7 +147,7 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
           <button
             type="button"
             onClick={toggleFavorite}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-sm font-bold text-body-dark hover:border-brand whitespace-nowrap"
+            className="ui-glass-pill inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-sm font-bold text-body-dark transition-all hover:border-brand/60 hover:bg-white whitespace-nowrap"
           >
             <Heart
               className={`h-4 w-4 ${
@@ -423,10 +423,10 @@ export default function RecipeDetailClient({ recipe }: RecipeDetailClientProps) 
                   <button
                     type="button"
                     onClick={() => toggleStep(idx)}
-                    className={`flex w-full flex-col items-start gap-2 rounded-2xl border px-3 py-3.5 text-left transition-colors sm:p-4 ${
+                    className={`flex w-full flex-col items-start gap-2 rounded-2xl border px-3 py-3.5 text-left transition-all sm:p-4 ${
                       done
-                        ? 'border-stone-200 bg-stone-50 text-stone-400'
-                        : 'border-stone-200/90 bg-white text-body-dark hover:border-brand/50'
+                        ? 'border-stone-200/80 bg-stone-50/70 text-stone-400 backdrop-blur-xs'
+                        : 'border-white/90 bg-white/85 text-body-dark shadow-xs backdrop-blur-sm hover:border-brand/50 hover:bg-white'
                     }`}
                   >
                     <span
