@@ -54,10 +54,10 @@ body {
 @layer components {
   /* 라이트 글라스 (장바구니 전용) */
   .ui-card {
-    @apply rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md shadow-[0_8px_30px_rgba(234,88,12,0.06)];
+    @apply rounded-2xl border border-white/80 bg-white/80 backdrop-blur-md shadow-sm;
   }
   .ui-card-soft {
-    @apply rounded-2xl border border-brand-light/70 bg-brand-surface/80 backdrop-blur-md shadow-[0_6px_24px_rgba(234,88,12,0.08)];
+    @apply rounded-2xl border border-brand-light/70 bg-brand-surface/80 backdrop-blur-md shadow-sm;
   }
   .ui-btn-outline {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/90 bg-white/80 px-4 py-2.5 text-sm font-semibold text-body-dark shadow-xs backdrop-blur-md transition-all hover:border-brand/60 hover:bg-white hover:text-brand-dark;
@@ -65,10 +65,10 @@ body {
 
   /* 다크 글라스 (홈 & 레시피 상세 전용) */
   .ui-dark-card {
-    @apply rounded-2xl border border-white/12 bg-white/[0.06] backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.45)];
+    @apply rounded-2xl border border-white/12 bg-white/[0.06] backdrop-blur-xl shadow-lg shadow-black/40;
   }
   .ui-dark-card-soft {
-    @apply rounded-2xl border border-orange-500/25 bg-orange-500/10 backdrop-blur-xl shadow-[0_8px_24px_rgba(234,88,12,0.12)];
+    @apply rounded-2xl border border-orange-500/25 bg-orange-500/10 backdrop-blur-xl shadow-md shadow-black/25;
   }
   .ui-dark-glass-pill {
     @apply rounded-xl border border-white/15 bg-white/[0.08] text-stone-100 backdrop-blur-md transition-all hover:border-orange-400/50 hover:bg-white/[0.13];
@@ -82,7 +82,7 @@ body {
 
   /* 공통 브랜드 액션 */
   .ui-btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-4 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(234,88,12,0.32)] transition-all hover:from-[#C2410C] hover:to-[#EA580C] hover:shadow-[0_8px_24px_rgba(234,88,12,0.42)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-linear-to-r from-brand to-orange-500 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-black/30 transition-all hover:from-brand-hover hover:to-brand active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
   }
   .ui-btn-dark {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-white/20 active:scale-[0.99];

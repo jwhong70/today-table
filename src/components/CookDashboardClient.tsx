@@ -88,7 +88,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
             onClick={() => setOnlyFavorites((prev) => !prev)}
             className={`w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold backdrop-blur-md transition-all whitespace-nowrap ${
               onlyFavorites
-                ? 'border-orange-400/50 bg-orange-500/20 text-orange-200 shadow-[0_4px_16px_rgba(234,88,12,0.2)]'
+                ? 'border-orange-400/50 bg-orange-500/20 text-orange-200 shadow-sm'
                 : 'border-white/15 bg-white/[0.08] text-stone-200 hover:border-orange-400/50 hover:bg-white/[0.12]'
             }`}
           >
@@ -108,7 +108,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
             onClick={() => setSelectedCategory('all')}
             className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-all whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
               selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_18px_rgba(234,88,12,0.35)]'
+                ? 'bg-linear-to-r from-brand to-orange-500 text-white shadow-md shadow-black/30'
                 : 'border border-white/15 bg-white/[0.07] text-stone-200 backdrop-blur-md hover:border-orange-400/50 hover:bg-white/[0.12]'
             }`}
           >
@@ -124,7 +124,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 onClick={() => setSelectedCategory(cat)}
                 className={`min-h-[40px] rounded-xl px-3 py-2 text-xs font-bold transition-all whitespace-nowrap sm:min-h-[44px] sm:px-4 sm:text-sm ${
                   active
-                    ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-[0_6px_18px_rgba(234,88,12,0.35)]'
+                    ? 'bg-linear-to-r from-brand to-orange-500 text-white shadow-md shadow-black/30'
                     : 'border border-white/15 bg-white/[0.07] text-stone-200 backdrop-blur-md hover:border-orange-400/50 hover:bg-white/[0.12]'
                 }`}
               >
@@ -172,7 +172,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                 <Link
                   key={recipe.id}
                   href={`/recipe/${recipe.id}`}
-                  className="ui-dark-card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-orange-400/45 hover:shadow-[0_16px_40px_rgba(234,88,12,0.2)]"
+                  className="ui-dark-card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-orange-400/45 hover:shadow-xl hover:shadow-black/45"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-stone-900">
                     <img
@@ -186,7 +186,7 @@ export default function CookDashboardClient({ recipes }: CookDashboardClientProp
                         {recipe.categoryName}
                       </span>
                       {recipe.isShort && (
-                        <span className="rounded-lg border border-white/25 bg-gradient-to-r from-[#EA580C]/90 to-[#F97316]/90 px-2 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
+                        <span className="rounded-lg border border-white/25 bg-linear-to-r from-brand/90 to-orange-500/90 px-2 py-1 text-xs font-bold text-white backdrop-blur-md whitespace-nowrap">
                           쇼츠
                         </span>
                       )}

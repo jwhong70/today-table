@@ -44,8 +44,8 @@ export default function CookHeader({
     <header
       className={
         isLight
-          ? 'sticky top-0 z-30 border-b border-white/70 bg-white/70 backdrop-blur-xl shadow-[0_4px_24px_rgba(234,88,12,0.05)]'
-          : 'sticky top-0 z-30 border-b border-white/10 bg-[#12100E]/75 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.35)]'
+          ? 'sticky top-0 z-30 border-b border-white/70 bg-white/70 backdrop-blur-xl shadow-sm'
+          : 'sticky top-0 z-30 border-b border-white/10 bg-[#12100E]/75 backdrop-blur-xl shadow-md shadow-black/30'
       }
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -77,7 +77,7 @@ export default function CookHeader({
           <ShoppingBasket className="h-4 w-4 text-brand" />
           <span>장바구니</span>
           {cartCount > 0 && (
-            <span className="inline-flex min-w-[22px] items-center justify-center rounded-full bg-gradient-to-r from-[#EA580C] to-[#F97316] px-1.5 py-0.5 text-xs font-extrabold text-white shadow-xs">
+            <span className="inline-flex min-w-[22px] items-center justify-center rounded-full bg-linear-to-r from-brand to-orange-500 px-1.5 py-0.5 text-xs font-extrabold text-white shadow-xs">
               {cartCount}
             </span>
           )}

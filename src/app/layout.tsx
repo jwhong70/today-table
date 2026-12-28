@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F9F8F6',
+  themeColor: '#12100E',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -46,15 +46,15 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen text-body-dark antialiased selection:bg-brand/20 selection:text-brand-dark">
-        <NextTopLoader color="#EA580C" showSpinner={false} height={2} />
+        <NextTopLoader color="#EA580C" showSpinner={false} height={2} shadow={false} />
         <Toaster
           position="top-center"
-          theme="light"
+          theme="dark"
           toastOptions={{
             style: {
-              background: '#FFFFFF',
-              border: '1px solid rgba(234, 88, 12, 0.35)',
-              color: '#1F1F1F',
+              background: '#1C1917',
+              border: '1px solid rgba(234, 88, 12, 0.4)',
+              color: '#F5F5F4',
             },
           }}
         />
